@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>JS Introduction</title>
+
+<style>
+    body {
+
+        font-family: Arial;
+
+        background: #f4f4f4;
+
+        text-align: center;
+
+    }
+
+    .card {
+
+        background: white;
+
+        width: 300px;
+
+        padding: 20px;
+
+        margin: 50px auto;
+
+        border-radius: 10px;
+
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+    }
+
+
+.game-box {
+
+background: #d12c2c;
+
+width: 300px;
+
+padding: 20px;
+
+margin: 50px auto;
+
+border-radius: 10px;
+
+}
+
+
+
+    button {
+
+        margin-top: 10px;
+
+        padding: 10px;
+
+        width: 100%;
+
+        background: #007BFF;
+
+        color: white;
+
+        border: none;
+
+        cursor: pointer;
+
+    }
+
+    button:hover {
+
+        background: #0056b3;
+
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+<h2 id="name">Student Name</h2>
+<p id="course">Course</p>
+<button onclick="student.showdetails()">show Profile</button>
+</div>
+<br>
+<br>
+
+
+
+<div class="game-box">
+<h2>Enemy</h2>
+<p id="health">Health:100</p>
+<p id="score">score:0</p>
+
+<button onclick="game.attack()">Attack</button>
+<button onclick="game.reset()">Restart</button>
+</div>
+
+
+
+
+    <script>
+      
+const game= { enemyhealth:100,
+    score:0,
+
+attack: function()
+{if (this.enemyhealth >0)  
+
+{
+    this.enemyhealth  -= 10;
+this.score  += 10;
+
+    document.getElementById("health").innerText= "Health" +this.enemyhealth;
+    document.getElementById("score").innerText = "score" + this.score;
+
+if(this.enemyhealth===0)
+{alert("enemy defeated"); }  
+
+
+ }
+},
+
+reset:function()
+{
+this.enemyhealth=100;
+this.score=0;
+
+
+    document.getElementById("health").innerText = "Health:100" ;
+    document.getElementById("score").innerText = "score:0" ;
+
+}
+};
+
+
+
+
+
+
+
+const student={
+name:"Ayaan Rahman",
+course:"Web Development",
+level:"beginner",
+
+
+    showdetails: function()
+    {   document.getElementById("name").innerText =this.name;
+        document.getElementById("course").innerText = "course:" +  this.course;
+        document.getElementById("level").innerText = "level:" + this.level;     }
+
+};
+
+
+
+
+
+    </script>
+
+
+</body>
+
+</html>
